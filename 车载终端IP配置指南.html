@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>车载终端IP填写配置指南</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-card: #f8f9fa;
+    --border: #dee2e6;
+    --text: #212529;
+    --text-secondary: #495057;
+    --primary: #0d6efd;
+    --primary-light: #e7f1ff;
+    --success: #198754;
+    --success-light: #d1e7dd;
+    --warning: #ffc107;
+    --warning-light: #fff3cd;
+    --danger: #dc3545;
+    --danger-light: #f8d7da;
+    --info: #0dcaf0;
+    --info-light: #cff4fc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #e9ecef;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a3c6e 0%, #2a5db0 100%);
+    color: #fff;
+    padding: 40px 40px 35px;
+    border-radius: 12px 12px 0 0;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .content {
+    background: var(--bg);
+    padding: 32px 40px;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .section {
+    margin-bottom: 40px;
+  }
+  .section:last-child { margin-bottom: 0; }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a3c6e;
+    border-left: 4px solid #2a5db0;
+    padding-left: 14px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    background: #e7f1ff;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .vehicle-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+  .tag-danger { background: #f8d7da; color: #b02a37; }
+  .tag-warn { background: #fff3cd; color: #997404; }
+  .tag-info { background: #cff4fc; color: #055160; }
+  .tag-success { background: #d1e7dd; color: #0a3622; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  thead th {
+    background: #1a3c6e;
+    color: #fff;
+    font-weight: 600;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f8f9fa; }
+  tbody tr:hover { background: #e7f1ff; }
+  .code-cell {
+    font-family: "Consolas", "Monaco", "Courier New", monospace;
+    background: #f0f0f0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #c7254e;
+  }
+  .note-box {
+    background: #fff9e6;
+    border-left: 4px solid #ffc107;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #664d03;
+    margin-top: 12px;
+  }
+  .note-box strong { color: #997404; }
+  .warning-box {
+    background: #fff5f5;
+    border-left: 4px solid #dc3545;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #842029;
+    margin-top: 12px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .summary-card {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+  }
+  .summary-card h4 {
+    font-size: 15px;
+    color: #1a3c6e;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e7f1ff;
+  }
+  .summary-card .item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 13px;
+  }
+  .summary-card .item .label { color: #6c757d; }
+  .footer-note {
+    margin-top: 32px;
+    padding: 16px 20px;
+    background: #e7f1ff;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1a3c6e;
+    line-height: 1.8;
+  }
+  .footer-note strong { color: #0d6efd; }
+
+  /* ========== 移动端适配 ========== */
+
+  /* 表格滚动容器 */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .table-wrapper table {
+    min-width: 620px;
+    border-radius: 0;
+    box-shadow: none;
+    margin-bottom: 0;
+  }
+
+  @media screen and (max-width: 768px) {
+    body { background: #fff; }
+    .container { padding: 0; max-width: 100%; }
+    .header {
+      padding: 28px 18px 24px;
+      border-radius: 0;
+    }
+    .header h1 { font-size: 20px; letter-spacing: 0.5px; }
+    .header .subtitle { font-size: 12px; }
+    .content {
+      padding: 20px 14px;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .section { margin-bottom: 30px; }
+    .section-title {
+      font-size: 17px;
+      padding-left: 10px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .section-title .icon {
+      width: 26px; height: 26px;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+    .vehicle-tag {
+      font-size: 11px;
+      padding: 1px 7px;
+      margin-left: 4px;
+    }
+    /* 表格滚动 */
+    .table-wrapper {
+      border-radius: 6px;
+    }
+    .table-wrapper table { min-width: 560px; }
+    thead th { font-size: 11px; padding: 9px 8px; }
+    tbody td { font-size: 12px; padding: 9px 8px; }
+    .code-cell { font-size: 11px; padding: 1px 6px; }
+    /* 提示框 */
+    .note-box, .warning-box {
+      font-size: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    /* 汇总卡片 */
+    .summary-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .summary-card { padding: 14px 16px; }
+    .summary-card h4 { font-size: 13px; }
+    .summary-card .item { font-size: 12px; }
+    /* 底部注意事项 */
+    .footer-note {
+      font-size: 12px;
+      padding: 14px 16px;
+      margin-top: 24px;
+    }
+  }
+
+  /* 小屏手机 */
+  @media screen and (max-width: 400px) {
+    .header h1 { font-size: 18px; }
+    .header .subtitle { font-size: 11px; }
+    .section-title { font-size: 15px; }
+    .table-wrapper table { min-width: 480px; }
+    thead th { font-size: 10px; padding: 7px 5px; }
+    tbody td { font-size: 11px; padding: 7px 5px; }
+    .code-cell { font-size: 10px; }
+    .content { padding: 16px 10px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .container { max-width: 100%; padding: 0; }
+    .content { box-shadow: none; }
+    table { box-shadow: none; page-break-inside: avoid; }
+    .header { border-radius: 0; }
+    .content { border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>车载终端IP填写配置指南</h1>
+  <div class="subtitle">D5X · D6X · 海康威视 · 货运 · 出租车 — 完整服务器参数速查手册</div>
+</div>
+
+<div class="content">
+
+<!-- ===== D5X ===== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon">1</span>D5X / D5X-XR 危险/客运车
+    <span class="vehicle-tag tag-danger">危险品</span>
+    <span class="vehicle-tag tag-warn">客运</span>
+  </div>
+  <div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th width="30">序号</th>
+        <th width="120">平台名称</th>
+        <th width="70">协议类型</th>
+        <th>IP地址 / 域名</th>
+        <th width="80">端口</th>
+        <th>填写说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>主动安全平台</strong></td>
+        <td><span class="code-cell">808</span></td>
+        <td><span class="code-cell">117.34.92.66</span></td>
+        <td><span class="code-cell">6001</span></td>
+        <td>终端主IP填写此地址，端口 6001</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>CEIBA2 平台</strong></td>
+        <td><span class="code-cell">N9M</span></td>
+        <td>
+          注册服务器：<span class="code-cell">117.34.92.108</span><br>
+          媒体服务器：<span class="code-cell">117.34.92.108</span>
+        </td>
+        <td><span class="code-cell">5556</span></td>
+        <td>注册与媒体服务器地址相同，端口均为 5556</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>运维平台 3.0</strong><br><small>(运维协议)</small></td>
+        <td><span class="code-cell">运维</span></td>
+        <td><span class="code-cell">117.34.92.108</span></td>
+        <td><span class="code-cell">21083</span></td>
+        <td>运维专用通道，用于远程维护与诊断</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>运维平台 3.0</strong><br><small>(N9M协议)</small></td>
+        <td><span class="code-cell">N9M</span></td>
+        <td><span class="code-cell">117.34.92.108</span></td>
+        <td><span class="code-cell">21085</span></td>
+        <td>运维 N9M 通道，用���升级及配置下发</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ===== D6X ===== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon">2</span>D6X 危险/客运车
+    <span class="vehicle-tag tag-danger">危险品</span>
+    <span class="vehicle-tag tag-warn">客运</span>
+  </div>
+  <div class="note-box">
+    <strong>注意：</strong>D6X 相比 D5X，减少了"运维平台3.0(N9M协议，端口21085)"这一项，其余配置与 D5X 基本一致。D6X 的运维平台3.0直接使用 N9M 协议端口 21083。
+  </div>
+  <div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th width="30">序号</th>
+        <th width="120">平台名称</th>
+        <th width="70">协议类型</th>
+        <th>IP地址 / 域名</th>
+        <th width="80">端口</th>
+        <th>填写说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>主动安全平台</strong></td>
+        <td><span class="code-cell">808</span></td>
+        <td><span class="code-cell">117.34.92.66</span></td>
+        <td><span class="code-cell">6001</span></td>
+        <td>终端主IP填写此地址，端口 6001</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>CEIBA2 平台</strong></td>
+        <td><span class="code-cell">N9M</span></td>
+        <td>
+          注册服务器：<span class="code-cell">117.34.92.108</span><br>
+          媒体服务器：<span class="code-cell">117.34.92.108</span>
+        </td>
+        <td><span class="code-cell">5556</span></td>
+        <td>注册与媒体服务器地址相同，端口均为 5556</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>运维平台 3.0</strong></td>
+        <td><span class="code-cell">N9M</span></td>
+        <td><span class="code-cell">117.34.92.108</span></td>
+        <td><span class="code-cell">21083</span></td>
+        <td>统一使用 N9M 协议，端口 21083</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ===== 海康威视 ===== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon">3</span>海康威视 危险/客运车
+    <span class="vehicle-tag tag-danger">危险品</span>
+    <span class="vehicle-tag tag-warn">客运</span>
+  </div>
+  <div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th width="30">序号</th>
+        <th width="120">平台名称</th>
+        <th width="70">协议类型</th>
+        <th>IP地址</th>
+        <th width="80">端口</th>
+        <th>填写说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>主动安全平台</strong><br><small>(第1中心)</small></td>
+        <td><span class="code-cell">808</span></td>
+        <td><span class="code-cell">117.34.92.66</span></td>
+        <td><span class="code-cell">8085</span></td>
+        <td>海康设备注意端口为 8085，非 6001</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warning-box">
+    <strong>特别提醒：</strong>海康威视设备的主动安全平台端口为 <span class="code-cell">8085</span>，与 D5X/D6X 使用的 <span class="code-cell">6001</span> 不同，配置时务必核实端口号，避免通信失败。
+  </div>
+</div>
+
+<!-- ===== 货运车 ===== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon">4</span>货运车
+    <span class="vehicle-tag tag-success">货运</span>
+  </div>
+  <div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th width="30">序号</th>
+        <th width="120">平台名称</th>
+        <th width="70">协议类型</th>
+        <th>域名</th>
+        <th width="80">端口</th>
+        <th>填写说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>全国货运平台</strong><br><small>(主线路)</small></td>
+        <td><span class="code-cell">808</span></td>
+        <td><span class="code-cell">jt1.gghypt.net</span></td>
+        <td><span class="code-cell">7008</span></td>
+        <td>主用接入地址，优先填写此域名</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>全国货运平台</strong><br><small>(备用线路)</small></td>
+        <td><span class="code-cell">808</span></td>
+        <td><span class="code-cell">jt2.gghypt.net</span></td>
+        <td><span class="code-cell">7008</span></td>
+        <td>备线接入地址，主线路不通时切换</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note-box">
+    <strong>说明：</strong>货运车使用域名接入全国货运平台（<span class="code-cell">gghypt.net</span>），而非固定IP。两条线路互为热备，终端需同时配置主备域名以确保网络容灾。
+  </div>
+</div>
+
+<!-- ===== 出租车 ===== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon">5</span>出租车
+    <span class="vehicle-tag tag-info">出租车</span>
+  </div>
+  <div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th width="30">序号</th>
+        <th width="140">平台名称</th>
+        <th width="70">协议类型</th>
+        <th>IP地址 / 域名</th>
+        <th width="80">端口</th>
+        <th>填写说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>主动安全平台</strong></td>
+        <td><span class="code-cell">808</span></td>
+        <td><span class="code-cell">117.34.92.66</span></td>
+        <td><span class="code-cell">6001</span></td>
+        <td>终端主IP填写此地址，端口 6001</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>出租车运维平台</strong><br><small>(小蚂蚁)</small></td>
+        <td><span class="code-cell">905</span></td>
+        <td><span class="code-cell">xmycz.ylfhgps.com</span></td>
+        <td><span class="code-cell">21084</span></td>
+        <td>出租车专属运维域名，端口 21084</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>CEIBA2 平台</strong></td>
+        <td><span class="code-cell">N9M</span></td>
+        <td>
+          注册服务器：<span class="code-cell">117.34.92.108</span><br>
+          媒体服务器：<span class="code-cell">117.34.92.108</span>
+        </td>
+        <td><span class="code-cell">5556</span></td>
+        <td>注册与媒体服务器地址相同，端口均为 5556</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note-box">
+    <strong>说明：</strong>出租车使用独立的小蚂蚁运维平台（<span class="code-cell">xmycz.ylfhgps.com:21084</span>），协议类型为 <span class="code-cell">905</span>，与其他车型的运维平台（N9M/端口21083）完全独立。
+  </div>
+</div>
+
+<!-- ===== 汇总速查 ===== -->
+<div class="section">
+  <div class="section-title">
+    <span class="icon">&#9889;</span>服务器IP端口汇总速查
+  </div>
+  <div class="summary-grid">
+    <div class="summary-card">
+      <h4>117.34.92.66（主动安全平台）</h4>
+      <div class="item"><span class="label">D5X/D6X 危险客运</span><span class="code-cell">6001</span></div>
+      <div class="item"><span class="label">海康威视 危险客运</span><span class="code-cell">8085</span></div>
+      <div class="item"><span class="label">出租车</span><span class="code-cell">6001</span></div>
+    </div>
+    <div class="summary-card">
+      <h4>117.34.92.108（CEIBA2 + 运维）</h4>
+      <div class="item"><span class="label">CEIBA2 注册/媒体</span><span class="code-cell">5556</span></div>
+      <div class="item"><span class="label">运维3.0（运维协议）</span><span class="code-cell">21083</span></div>
+      <div class="item"><span class="label">运维3.0（N9M协议）</span><span class="code-cell">21085</span></div>
+    </div>
+    <div class="summary-card">
+      <h4>域名类（货运 + 出租车）</h4>
+      <div class="item"><span class="label">全国货运主</span><span class="code-cell">jt1.gghypt.net:7008</span></div>
+      <div class="item"><span class="label">全国货运备</span><span class="code-cell">jt2.gghypt.net:7008</span></div>
+      <div class="item"><span class="label">出租车运维小蚂蚁</span><span class="code-cell">xmycz.ylfhgps.com:21084</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 关键注意事项 ===== -->
+<div class="footer-note">
+  <strong>配置注意事项：</strong><br>
+  1. <strong>海康威视端口差异：</strong>海康设备主动安全平台端口为 <strong>8085</strong>，D5X/D6X/出租车为 <strong>6001</strong>，不可混用。<br>
+  2. <strong>D5X 独有：</strong>仅 D5X 系列同时配置运维平台3.0的两个通道（运维协议:21083 和 N9M:21085），D6X 仅需配置 N9M:21083 一个通道。<br>
+  3. <strong>货运域名双备：</strong>jt1 和 jt2 两条线路需同时配置，不可只配一条。<br>
+  4. <strong>出租车协议差异：</strong>小蚂蚁运维平台使用 905 协议，不可配置为 808 或 N9M。<br>
+  5. <strong>IP与域名混用：</strong>主动安全和CEIBA2均为固定IP，货运和出租车运维使用域名，配置时注意终端DNS解析能力。
+</div>
+
+</div>
+
+</div>
+</body>
+</html>
